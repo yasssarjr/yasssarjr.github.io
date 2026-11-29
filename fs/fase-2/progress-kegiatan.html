@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fasilitasi Pendampingan Usaha TA 2026</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌾</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        fontFamily: {
+          display: ['Space Grotesk', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+          sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        },
+      },
+    },
+  }
+</script>
+<style>
+  :root {
+    --bg: #F3F5FB;
+    --bg-2: #E9ECF8;
+    --surface: #FFFFFF;
+    --ink: #11162B;
+    --ink-soft: #656D8A;
+    --line: #E3E6F3;
+    --c-spring: #0EA86C;
+    --c-spring-soft: #DFF6EA;
+    --c-summer: #E5A000;
+    --c-summer-soft: #FCEFD2;
+    --c-autumn: #F2641E;
+    --c-autumn-soft: #FEE6D8;
+    --c-winter: #5B4FE0;
+    --c-winter-soft: #E8E6FB;
+    --pending: #D6455A;
+    color-scheme: light;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0B0E1C;
+      --bg-2: #0F1326;
+      --surface: #151A30;
+      --ink: #EEF0FA;
+      --ink-soft: #9199BE;
+      --line: #262C48;
+      --c-spring: #2FD98C;
+      --c-spring-soft: #11301F;
+      --c-summer: #F4C04A;
+      --c-summer-soft: #332710;
+      --c-autumn: #FF8A52;
+      --c-autumn-soft: #35200F;
+      --c-winter: #8C82FF;
+      --c-winter-soft: #211F3E;
+      --pending: #FF6B82;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #0B0E1C; --bg-2: #0F1326; --surface: #151A30; --ink: #EEF0FA; --ink-soft: #9199BE; --line: #262C48;
+    --c-spring: #2FD98C; --c-spring-soft: #11301F; --c-summer: #F4C04A; --c-summer-soft: #332710;
+    --c-autumn: #FF8A52; --c-autumn-soft: #35200F; --c-winter: #8C82FF; --c-winter-soft: #211F3E; --pending: #FF6B82;
+    color-scheme: dark;
+  }
+  html, body { background: var(--bg); color: var(--ink); }
+  body::before { content:""; position:fixed; inset:0 0 auto; height:env(safe-area-inset-top,0px); background:var(--bg); z-index:10; }
+  html { scroll-padding-top: env(safe-area-inset-top, 0px); }
+
+  .bg-mesh {
+    position: fixed; inset: 0; z-index: -1; overflow: hidden; background: var(--bg);
+  }
+  .blob { position: absolute; border-radius: 9999px; filter: blur(70px); opacity: .35; animation: float 22s ease-in-out infinite; }
+  .blob.b1 { width: 420px; height: 420px; background: var(--c-spring); top: -120px; left: -100px; }
+  .blob.b2 { width: 380px; height: 380px; background: var(--c-winter); top: 10%; right: -140px; animation-delay: -7s; }
+  .blob.b3 { width: 320px; height: 320px; background: var(--c-summer); bottom: -100px; left: 20%; animation-delay: -14s; }
+  @keyframes float {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    50% { transform: translate(20px, -30px) scale(1.08); }
+  }
+  @media (prefers-reduced-motion: reduce) { .blob { animation: none; } }
+
+  .card-in { opacity: 0; transform: translateY(18px) scale(.98); transition: opacity .55s cubic-bezier(.2,.7,.2,1), transform .55s cubic-bezier(.2,.7,.2,1); }
+  .card-in.show { opacity: 1; transform: translateY(0) scale(1); }
+
+  .bar-fill { width: 0%; transition: width 1.1s cubic-bezier(.16,.8,.2,1); border-radius: 999px; }
+
+  .item-row { border-top: 1px solid var(--line); }
+  .item-row:first-child { border-top: none; }
+
+  .ring-track { stroke: var(--line); }
+  .ring-fill { stroke-dasharray: 251.2; stroke-dashoffset: 251.2; transition: stroke-dashoffset 1.4s cubic-bezier(.16,.8,.2,1); }
+
+  .chip { transition: background .2s ease, color .2s ease, border-color .2s ease, transform .15s ease; }
+  .chip:active { transform: scale(.96); }
+  .chip[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+
+  .hide-filtered { display: none !important; }
+
+  .step-dot { transition: background .5s ease, box-shadow .5s ease; }
+
+  button:focus-visible, [tabindex]:focus-visible {
+    outline: 2px solid var(--c-winter); outline-offset: 2px; border-radius: 6px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .card-in, .bar-fill, .ring-fill { transition: none !important; opacity: 1 !important; transform: none !important; }
+  }
+
+  .period-card { border-top: 3px solid var(--accent); }
+</style>
+</head>
+<body class="min-h-screen font-sans antialiased">
+<div class="bg-mesh"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div></div>
+
+  <main class="max-w-5xl mx-auto px-5 sm:px-8 py-10 sm:py-16">
+
+    <!-- Hero -->
+    <header class="mb-10 sm:mb-14">
+      <p class="text-sm font-medium tracking-wide" style="color:var(--ink-soft);">Progress dokumen bukti dukung</p>
+      <h1 class="font-display font-semibold text-3xl sm:text-5xl mt-2 leading-[1.1]" style="color:var(--ink);">
+        Eviden Fasilitasi Pendampingan Usaha SKMPP &amp; Sismonev Fase 2 — TA 2026
+      </h1>
+
+      <div class="mt-8 sm:mt-10 flex flex-col sm:flex-row sm:items-center gap-6 sm:gap-10">
+        <div class="relative shrink-0 mx-auto sm:mx-0" style="width:120px; height:120px;">
+          <svg viewBox="0 0 120 120" class="-rotate-90" style="width:120px; height:120px;">
+            <defs>
+              <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="var(--c-spring)"/>
+                <stop offset="35%" stop-color="var(--c-summer)"/>
+                <stop offset="68%" stop-color="var(--c-autumn)"/>
+                <stop offset="100%" stop-color="var(--c-winter)"/>
+              </linearGradient>
+            </defs>
+            <circle cx="60" cy="60" r="52" fill="none" stroke-width="10" class="ring-track"></circle>
+            <circle id="ring" cx="60" cy="60" r="52" fill="none" stroke-width="10" stroke-linecap="round"
+                    class="ring-fill" stroke="url(#ringGrad)"
+                    style="stroke-dasharray:326.7; stroke-dashoffset:326.7;"></circle>
+          </svg>
+          <div class="absolute inset-0 flex flex-col items-center justify-center">
+            <span id="ringLabel" class="font-display font-semibold text-2xl">0%</span>
+            <span class="text-[11px]" style="color:var(--ink-soft);">capaian</span>
+          </div>
+        </div>
+
+        <div class="text-center sm:text-left">
+          <p class="font-display text-xl sm:text-2xl" style="color:var(--ink);">
+            <span id="doneCount">0</span> / <span id="totalCount">0</span> dokumen selesai
+          </p>
+          <p class="text-sm mt-1" style="color:var(--ink-soft);">
+            <span id="pendingCount">0</span> dokumen masih dalam proses
+          </p>
+
+          <div class="flex gap-2 mt-4 justify-center sm:justify-start flex-wrap">
+            <button class="chip text-sm font-medium px-3.5 py-1.5 rounded-full border" style="border-color:var(--line);" data-filter="all" aria-pressed="true">Semua</button>
+            <button class="chip text-sm font-medium px-3.5 py-1.5 rounded-full border" style="border-color:var(--line);" data-filter="done" aria-pressed="false">Selesai</button>
+            <button class="chip text-sm font-medium px-3.5 py-1.5 rounded-full border" style="border-color:var(--line);" data-filter="pending" aria-pressed="false">Proses</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quarter stepper -->
+      <div class="flex items-center mt-10 overflow-x-auto pb-1 gap-0" id="stepper"></div>
+    </header>
+
+    <!-- Period cards -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6" id="grid"></div>
+
+    <footer class="mt-14 pt-6 text-sm text-center sm:text-left" style="border-top:1px solid var(--line); color:var(--ink-soft);">
+      Diperbarui 29 November 2026 · status proses akan berubah otomatis seiring dokumen dilengkapi.
+    </footer>
+  </main>
+
+<script>
+  const periods = [
+    { code: 'B04', label: 'November', accent: 'var(--c-spring)', accentSoft: 'var(--c-spring-soft)',
+      items: [
+        { t: 'Notula Rapat Persiapan', done: true, note: 'Sismonev & SKMPP ✅'  },
+        { t: 'Tabel Asesmen Data', done: true, note: 'Sismonev & SKMPP ✅' },
+      ] },
+    { code: 'B06', label: 'November', accent: 'var(--c-summer)', accentSoft: 'var(--c-summer-soft)',
+      items: [
+        { t: 'Notula Rapat Fasilitasi Pembentukan Kelompok', done: true },
+        { t: 'Laporan Fasilitasi Pembentukan Kelompok', done: true },
+        { t: 'Tabel Fasilitasi Pembentukan Kelompok', done: true },
+        { t: 'Dokumen Legalitas dan Administrasi Kelompok', done: true },
+      ] },
+    { code: 'B09', label: 'November', accent: 'var(--c-autumn)', accentSoft: 'var(--c-autumn-soft)',
+      items: [
+        { t: 'Notula Rapat Fasilitasi Kerja Sama', done: true },
+        { t: 'Berita Acara Kerja Sama', done: true },
+        { t: 'Tabel Fasilitasi Kerja Sama', done: true },
+        { t: 'Notula Rapat Pendampingan Usaha', done: true },
+        { t: 'Laporan Fasilitasi Pendamping', done: true },
+        { t: 'Tabel Monitoring Fasilitasi Pendampingan Usaha dan Peningkatan Pendapatan', done: true },
+      ] },
+    { code: 'B12', label: 'Desember', accent: 'var(--c-winter)', accentSoft: 'var(--c-winter-soft)',
+      items: [
+        { t: 'Notula Rapat Diseminasi', done: false, note: 'Menunggu dokumentasi kegiatan'  },
+        { t: 'Materi Diseminasi', done: true },
+        { t: 'Infografis', done: false, note: 'Menunggu dokumentasi kegiatan' },
+        { t: 'Video Success Story Fase 2', done: false, note: 'PJ : Hendra Rusdi, S.E.'  },
+        { t: 'Notula Rapat Pelaporan', done: false, note: 'Menunggu dokumentasi kegiatan'  },
+        { t: 'Laporan Akhir Fasilitasi Pendampingan Usaha', done: false, note: 'Baru sampul' },
+        { t: 'Tabel Akhir Pendamping Usaha', done: true },
+      ] },
+  ];
+
+  const totalAll = periods.reduce((n, p) => n + p.items.length, 0);
+  const doneAll = periods.reduce((n, p) => n + p.items.filter(i => i.done).length, 0);
+  const pctAll = Math.round((doneAll / totalAll) * 100);
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function iconDone(c) {
+    return `<svg width="13" height="13" viewBox="0 0 16 16" fill="none"><path d="M3 8.5L6.2 11.7L13 4.5" stroke="${c}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+  }
+  function iconPending() {
+    return `<svg width="13" height="13" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="5.3" stroke="var(--pending)" stroke-width="1.6"/></svg>`;
+  }
+
+  // Stepper
+  const stepper = document.getElementById('stepper');
+  periods.forEach((p, idx) => {
+    const done = p.items.filter(i => i.done).length;
+    const complete = done === p.items.length;
+    const wrap = document.createElement('div');
+    wrap.className = 'flex items-center flex-1 min-w-[90px]';
+    wrap.innerHTML = `
+      <div class="flex flex-col items-center gap-1.5 flex-1">
+        <div class="step-dot rounded-full" style="width:12px; height:12px; background:${complete ? p.accent : 'var(--line)'}; box-shadow:${complete ? '0 0 0 4px ' + p.accentSoft : 'none'};"></div>
+        <span class="text-xs font-medium" style="color:${complete ? p.accent : 'var(--ink-soft)'};">${p.code}</span>
+      </div>
+      ${idx < periods.length - 1 ? `<div style="height:2px; flex:1; background:${complete ? p.accent : 'var(--line)'}; margin-bottom:18px;"></div>` : ''}
+    `;
+    stepper.appendChild(wrap);
+  });
+
+  // Grid cards
+  const grid = document.getElementById('grid');
+  periods.forEach((p, idx) => {
+    const done = p.items.filter(i => i.done).length;
+    const total = p.items.length;
+    const pct = Math.round((done / total) * 100);
+
+    const card = document.createElement('section');
+    card.className = 'card-in period-card rounded-2xl p-5 sm:p-6';
+    card.style.setProperty('--accent', p.accent);
+    card.style.background = 'var(--surface)';
+    card.style.transitionDelay = (idx * 90) + 'ms';
+
+    card.innerHTML = `
+      <div class="flex items-center justify-between gap-3 mb-1">
+        <div class="flex items-center gap-2.5">
+          <span class="font-display font-semibold text-xs px-2 py-1 rounded-lg" style="background:${p.accentSoft}; color:${p.accent};">${p.code}</span>
+          <h2 class="font-display font-semibold text-lg" style="color:var(--ink);">${p.label}</h2>
+        </div>
+        <span class="text-sm font-medium shrink-0" style="color:var(--ink-soft);">${done}/${total}</span>
+      </div>
+
+      <div class="h-2 rounded-full overflow-hidden mb-5 mt-4" style="background:var(--line);">
+        <div class="bar-fill h-full" data-pct="${pct}" style="background:${p.accent};"></div>
+      </div>
+
+      <ul>
+        ${p.items.map(i => `
+          <li class="item-row py-2.5 flex items-start gap-3" data-status="${i.done ? 'done' : 'pending'}">
+            <span class="mt-1 shrink-0">${i.done ? iconDone(p.accent) : iconPending()}</span>
+            <span class="text-sm leading-snug" style="color:${i.done ? 'var(--ink)' : 'var(--ink-soft)'};">
+              ${i.t}
+              ${i.note ? `<span class="block text-xs mt-0.5 font-medium" style="color:var(--pending);">${i.note}</span>` : ''}
+            </span>
+          </li>
+        `).join('')}
+      </ul>
+    `;
+    grid.appendChild(card);
+  });
+
+  document.getElementById('totalCount').textContent = totalAll;
+
+  function animateCount(el, to, duration) {
+    const start = performance.now();
+    function tick(now) {
+      const p = Math.min(1, (now - start) / duration);
+      const eased = 1 - Math.pow(1 - p, 3);
+      el.textContent = Math.round(eased * to);
+      if (p < 1) requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  }
+
+  function runHero() {
+    const ring = document.getElementById('ring');
+    const ringLabel = document.getElementById('ringLabel');
+    const doneCountEl = document.getElementById('doneCount');
+    const pendingCountEl = document.getElementById('pendingCount');
+    const circumference = 326.7;
+
+    pendingCountEl.textContent = totalAll - doneAll;
+
+    if (reduceMotion) {
+      ring.style.strokeDashoffset = circumference - (pctAll / 100) * circumference;
+      ringLabel.textContent = pctAll + '%';
+      doneCountEl.textContent = doneAll;
+      return;
+    }
+
+    requestAnimationFrame(() => {
+      ring.style.strokeDashoffset = circumference - (pctAll / 100) * circumference;
+    });
+    animateCount(doneCountEl, doneAll, 900);
+
+    const labelStart = performance.now();
+    function tickLabel(now) {
+      const p = Math.min(1, (now - labelStart) / 1100);
+      ringLabel.textContent = Math.round(p * pctAll) + '%';
+      if (p < 1) requestAnimationFrame(tickLabel);
+    }
+    requestAnimationFrame(tickLabel);
+  }
+  runHero();
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('show');
+        entry.target.querySelectorAll('.bar-fill').forEach(bar => {
+          bar.style.width = bar.dataset.pct + '%';
+        });
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.card-in').forEach(n => observer.observe(n));
+
+  document.querySelectorAll('[data-filter]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('[data-filter]').forEach(b => b.setAttribute('aria-pressed', 'false'));
+      btn.setAttribute('aria-pressed', 'true');
+      const mode = btn.dataset.filter;
+      document.querySelectorAll('.item-row').forEach(row => {
+        const show = mode === 'all' || row.dataset.status === mode;
+        row.classList.toggle('hide-filtered', !show);
+      });
+    });
+  });
+</script>
+</body>
+</html>
