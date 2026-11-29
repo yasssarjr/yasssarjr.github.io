@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Diseminasi Akses Reforma Agraria - Desa Kambunong</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#f0f7ff',
+                            100: '#e0effe',
+                            200: '#bae0fd',
+                            500: '#0284c7',
+                            600: '#0265d2',
+                            700: '#0f4c81',
+                            900: '#0c2340',
+                        }
+                    },
+                    animation: {
+                        'fade-in-up': 'fadeInUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+                        'pulse-subtle': 'pulseSubtle 3s infinite ease-in-out',
+                    },
+                    keyframes: {
+                        fadeInUp: {
+                            '0%': { opacity: '0', transform: 'translateY(20px) scale(0.98)' },
+                            '100%': { opacity: '1', transform: 'translateY(0) scale(1)' },
+                        },
+                        pulseSubtle: {
+                            '0%, 100%': { opacity: '1' },
+                            '50%': { opacity: '0.75' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #f8fafc;
+            color: #0f172a;
+            overflow: hidden;
+        }
+
+        .slide {
+            display: none;
+        }
+
+        .slide.active {
+            display: flex;
+            animation: fadeInUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        .white-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.05);
+            transition: all 0.3s ease;
+        }
+
+        .white-card:hover {
+            box-shadow: 0 10px 25px -5px rgba(2, 132, 199, 0.12);
+            border-color: #cbd5e1;
+            transform: translateY(-2px);
+        }
+
+        .bg-grid-pattern {
+            background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+
+        /* ===== CHART ENHANCEMENTS ===== */
+        .chart-seg { transition: opacity .25s, filter .25s, stroke-width .25s; cursor: pointer; }
+        .chart-root.hovering .chart-seg:not(.on) { opacity: .25; }
+        .chart-root.hovering .chart-seg.on { filter: drop-shadow(0 4px 8px rgba(2,101,210,.35)); }
+        .chart-root.hovering .legend-row:not(.on) { opacity: .45; }
+        .legend-row { transition: opacity .25s, background .25s, transform .25s; cursor: pointer; }
+        .legend-row.on { background: #f0f7ff; transform: translateX(3px); }
+        .slide.active .seg-grow { animation: segGrow 1.1s cubic-bezier(.16,1,.3,1) both; animation-delay: var(--d, 0s); }
+        @keyframes segGrow { from { stroke-dasharray: 0 100; } to { stroke-dasharray: var(--len) var(--rest); } }
+        .slide.active .bar-grow { animation: barGrow 1s cubic-bezier(.16,1,.3,1) both; animation-delay: var(--d, 0s); transform-origin: left center; }
+        @keyframes barGrow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+        .slide.active .col-grow { animation: colGrow 1s cubic-bezier(.16,1,.3,1) both; animation-delay: var(--d, 0s); transform-origin: bottom center; }
+        @keyframes colGrow { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+        .slide.active .pop-in { animation: popIn .6s cubic-bezier(.16,1,.3,1) both; animation-delay: var(--d, .6s); }
+        @keyframes popIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+        .col-item:hover .col-bar { filter: brightness(1.1) drop-shadow(0 6px 10px rgba(2,101,210,.3)); }
+        .shimmer { background-image: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,.45) 50%, rgba(255,255,255,0) 100%); background-size: 200% 100%; animation: shimmer 2.8s infinite linear; }
+        @keyframes shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+
+        /* ===== RESPONSIVE ALL DEVICES ===== */
+        body.h-screen { height: 100vh; height: 100dvh; }
+        main.flex-1 { align-items: flex-start !important; -webkit-overflow-scrolling: touch; }
+        .slide { margin-top: auto; margin-bottom: auto; min-width: 0; }
+        .slide * { overflow-wrap: anywhere; }
+        body > header { padding-left: max(1rem, env(safe-area-inset-left)) !important; padding-right: max(1rem, env(safe-area-inset-right)) !important; }
+        body > footer { padding-bottom: max(.75rem, env(safe-area-inset-bottom)) !important; padding-left: max(1rem, env(safe-area-inset-left)) !important; padding-right: max(1rem, env(safe-area-inset-right)) !important; }
+        @media (max-width: 640px) {
+            .text-\[9px\] { font-size: 10px !important; }
+            .text-\[10px\] { font-size: 11px !important; }
+            .text-\[11px\] { font-size: 12px !important; }
+            main.flex-1 { padding: .75rem !important; }
+            body > header, body > footer { padding-top: .6rem !important; padding-bottom: .6rem !important; }
+        }
+        @media (max-width: 380px) {
+            body > footer button { padding: .5rem .75rem !important; font-size: 11px !important; }
+            body > header h1 { font-size: 11px !important; }
+        }
+        @media (max-height: 520px) and (orientation: landscape) {
+            body > header, body > footer { padding-top: .35rem !important; padding-bottom: .35rem !important; }
+            main.flex-1 { padding: .5rem 1rem !important; }
+        }
+        @media (min-width: 1536px) { .slide { zoom: 1.25; } }
+        @media (min-width: 1920px) { .slide { zoom: 1.5; } }
+        @media (min-width: 2560px) { .slide { zoom: 2; } }
+        @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0s !important; transition-duration: .01ms !important; } }
+    </style>
+</head>
+<body class="h-screen w-screen flex flex-col justify-between select-none bg-grid-pattern relative">
+
+    <!-- ACCENT BACKGROUND GLOWS -->
+    <div class="absolute top-0 left-1/4 w-96 h-96 bg-blue-200/50 rounded-full filter blur-3xl pointer-events-none animate-pulse-subtle"></div>
+    <div class="absolute bottom-0 right-1/4 w-96 h-96 bg-cyan-200/40 rounded-full filter blur-3xl pointer-events-none animate-pulse-subtle"></div>
+
+    <!-- TOP BAR -->
+    <header class="w-full z-40 px-6 py-4 flex justify-between items-center bg-white/80 backdrop-blur-md border-b border-slate-200 shadow-sm">
+        <div class="flex items-center space-x-3">
+            <div class="p-2.5 bg-brand-600 text-white rounded-xl shadow-md shadow-brand-500/20">
+                <i class="ph-bold ph-buildings text-xl"></i>
+            </div>
+            <div>
+                <h1 class="text-xs md:text-sm font-extrabold text-slate-900 tracking-wide uppercase">Reforma Agraria 2026</h1>
+                <p class="text-[11px] font-medium text-brand-600">Desa Kambunong, Kab. Mamuju Tengah</p>
+            </div>
+        </div>
+
+        <!-- Slide Navigation Counter & Progress Bar -->
+        <div class="flex items-center space-x-5">
+            <div class="flex flex-col items-end">
+                <span id="slideCounter" class="text-xs font-bold text-slate-700">Slide 1 dari 11</span>
+                <div class="w-20 sm:w-36 bg-slate-200 h-2 rounded-full overflow-hidden mt-1 p-0.5 border border-slate-300/50">
+                    <div id="progressBar" class="bg-gradient-to-r from-brand-500 to-cyan-500 h-full rounded-full w-[9.09%] transition-all duration-300"></div>
+                </div>
+            </div>
+            <button onclick="toggleGridMenu()" class="p-2.5 bg-slate-100 hover:bg-brand-50 text-slate-700 hover:text-brand-600 rounded-xl transition border border-slate-200 shadow-sm" title="Daftar Slide (Shortcut: M)">
+                <i class="ph-bold ph-squares-four text-xl"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- MAIN PRESENTATION CONTAINER -->
+    <main class="flex-1 relative w-full h-full overflow-y-auto overflow-x-hidden flex items-center justify-center p-4 md:p-8 z-10">
+
+        <!-- SLIDE 1 -->
+        <section class="slide active flex-col items-center justify-center text-center max-w-4xl mx-auto w-full">
+            <div class="p-5 bg-brand-600 text-white rounded-3xl shadow-xl shadow-brand-500/30 mb-5"><i class="ph-bold ph-handshake text-5xl"></i></div>
+            <span class="text-xs font-bold text-brand-600 uppercase tracking-widest bg-brand-50 px-3 py-1 rounded-md border border-brand-100">Tahun Anggaran 2026</span>
+            <!-- <h1 class="text-3xl md:text-5xl font-extrabold leading-tight mt-4"><span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-600 to-cyan-600">Diseminasi Akses Reforma Agraria</span><br><span class="text-slate-900 text-xl md:text-3xl"></h1>  -->
+            <h1 class="text-3xl md:text-5xl font-extrabold leading-tight mt-4"><span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-600 to-cyan-600">Pelaporan Fasilitasi Pendampingan Usaha (Fase 2)</span><br></h1>
+            <p class="text-slate-600 text-sm md:text-base font-medium mt-4">Desa Kambunong, Kec. Karossa, Kab. Mamuju Tengah, Sulawesi Barat</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-6 w-full max-w-2xl text-left">
+                <div class="white-card p-3 rounded-xl flex items-center gap-3"><div class="p-2 bg-brand-50 rounded-lg"><i class="ph-bold ph-users-three text-lg" style="color:#0265d2"></i></div><div><span class="text-[10px] text-slate-500 uppercase font-bold block">Sasaran</span><b class="text-xs text-slate-900">200 KK Subjek Reforma Agraria</b></div></div>
+                <div class="white-card p-3 rounded-xl flex items-center gap-3"><div class="p-2 bg-brand-50 rounded-lg"><i class="ph-bold ph-handshake text-lg" style="color:#0265d2"></i></div><div><span class="text-[10px] text-slate-500 uppercase font-bold block">Pelaksana</span><b class="text-xs text-slate-900">Seksi Penataan & Pemberdayaan</b></div></div>
+            </div>
+            <!-- <p class="text-[11px] text-slate-500 mt-3 max-w-2xl">Bekerja sama dengan Dinas Perikanan Kab. Mamuju Tengah dan Bank Rakyat Indonesia (Persero) Tbk. Unit Karossa</p> -->
+            <div class="mt-5 inline-flex items-center gap-2 px-4 py-2 rounded-full bg-brand-50 border border-brand-200 text-brand-700 text-xs font-semibold shadow-sm"><i class="ph-fill ph-buildings"></i> Kantor Pertanahan Kabupaten Mamuju Tengah</div>
+        </section>
+
+        <!-- SLIDE 2 -->
+        <section class="slide flex-col justify-center max-w-4xl mx-auto w-full">
+            <div class="mb-4"><span class="text-xs font-bold text-brand-600 uppercase tracking-widest bg-brand-50 px-3 py-1 rounded-md border border-brand-100">Diseminasi • Slide 2</span>
+            <h2 class="text-2xl md:text-3xl font-extrabold text-slate-900 mt-2">Latar Belakang & Landasan Operasional Juknis 2026</h2><p class="text-xs font-medium text-slate-500 mt-1">Dasar regulasi, maksud, dan tujuan kegiatan</p></div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4"><div class="white-card p-5 rounded-2xl pop-in" style="--d:0.1s"><div class="w-11 h-11 rounded-xl flex items-center justify-center mb-3 text-white shadow-md" style="background:linear-gradient(135deg,#0265d2,#0265d2aa)"><i class="ph-bold ph-scales text-xl"></i></div><h3 class="font-bold text-slate-900 text-sm mb-2">Landasan Regulasi</h3><p class="text-xs text-slate-600 leading-relaxed">Petunjuk Teknis Fasilitasi Pendampingan Usaha Tahun 2026 dan Renstra Kementerian ATR/BPN Tahun 2025–2029.</p></div><div class="white-card p-5 rounded-2xl pop-in" style="--d:0.25s"><div class="w-11 h-11 rounded-xl flex items-center justify-center mb-3 text-white shadow-md" style="background:linear-gradient(135deg,#06b6d4,#06b6d4aa)"><i class="ph-bold ph-clipboard-text text-xl"></i></div><h3 class="font-bold text-slate-900 text-sm mb-2">Maksud Kegiatan</h3><p class="text-xs text-slate-600 leading-relaxed">Menstandarisasi prosedur pelaksanaan pendampingan usaha guna mendorong kemandirian ekonomi masyarakat penerima hak atas tanah.</p></div><div class="white-card p-5 rounded-2xl pop-in" style="--d:0.4s"><div class="w-11 h-11 rounded-xl flex items-center justify-center mb-3 text-white shadow-md" style="background:linear-gradient(135deg,#14b8a6,#14b8a6aa)"><i class="ph-bold ph-target text-xl"></i></div><h3 class="font-bold text-slate-900 text-sm mb-2">Tujuan Utama</h3><p class="text-xs text-slate-600 leading-relaxed">Mengukur dampak nyata intervensi penataan akses terhadap peningkatan kapasitas usaha, kepastian perizinan, dan pertumbuhan pendapatan Subjek RA.</p></div></div>
+        </section>
+
+        <!-- SLIDE 3 -->
+        <section class="slide flex-col justify-center max-w-4xl mx-auto w-full">
+            <div class="mb-4"><span class="text-xs font-bold text-brand-600 uppercase tracking-widest bg-brand-50 px-3 py-1 rounded-md border border-brand-100">Diseminasi • Slide 3</span>
+            <h2 class="text-2xl md:text-3xl font-extrabold text-slate-900 mt-2">Profil Subjek & Demografi Sektor Usaha</h2><p class="text-xs font-medium text-slate-500 mt-1">Total Penerima Manfaat: 200 Subjek Reforma Agraria • arahkan kursor ke grafik</p></div>
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-5"><div class="md:col-span-7 white-card p-5 rounded-2xl"><h3 class="text-xs font-bold text-slate-700 uppercase mb-3">Sebaran Sektor Usaha</h3><div class="chart-root flex flex-col sm:flex-row items-center gap-5" data-chart><div class="relative w-44 h-44 shrink-0"><svg viewBox="0 0 200 200" class="w-full h-full -rotate-90"><circle cx="100" cy="100" r="74" fill="none" stroke="#f1f5f9" stroke-width="24"/><circle cx="100" cy="100" r="74" pathLength="100" fill="none" stroke="#0265d2" stroke-width="24" class="chart-seg seg-grow" data-k="bud" stroke-dasharray="53.8 46.2" stroke-dashoffset="0" style="--len:53.8;--rest:46.2;--d:0.1s"/><circle cx="100" cy="100" r="74" pathLength="100" fill="none" stroke="#06b6d4" stroke-width="24" class="chart-seg seg-grow" data-k="tan" stroke-dasharray="44.8 55.2" stroke-dashoffset="-54.5" style="--len:44.8;--rest:55.2;--d:0.25s"/></svg><div class="absolute inset-0 flex flex-col items-center justify-center text-center pointer-events-none"><span class="c-val text-3xl font-extrabold text-slate-900 leading-none" data-default="200">200</span><span class="c-label text-[10px] font-semibold text-slate-500 mt-1 px-5 leading-tight" data-default="Total Subjek RA">Total Subjek RA</span></div></div><div class="flex-1 w-full"><div class="legend-row flex items-center gap-2.5 p-2 rounded-xl" data-k="bud" data-val="109" data-label="Perikanan Budidaya" data-pct="54,5%"><span class="w-2.5 h-8 rounded-full shrink-0" style="background:#0265d2"></span><div class="flex-1"><div class="flex justify-between text-xs font-semibold text-slate-700"><span>Perikanan Budidaya</span><span><b class="text-slate-900">109</b> <span class="text-slate-500">(54,5%)</span></span></div><div class="bg-slate-100 h-1.5 rounded-full overflow-hidden mt-1"><div class="bar-grow h-full rounded-full" style="width:54.5%;background:#0265d2;--d:0.3s"></div></div></div></div><div class="legend-row flex items-center gap-2.5 p-2 rounded-xl" data-k="tan" data-val="91" data-label="Perikanan Tangkap" data-pct="45,5%"><span class="w-2.5 h-8 rounded-full shrink-0" style="background:#06b6d4"></span><div class="flex-1"><div class="flex justify-between text-xs font-semibold text-slate-700"><span>Perikanan Tangkap</span><span><b class="text-slate-900">91</b> <span class="text-slate-500">(45,5%)</span></span></div><div class="bg-slate-100 h-1.5 rounded-full overflow-hidden mt-1"><div class="bar-grow h-full rounded-full" style="width:45.5%;background:#06b6d4;--d:0.42s"></div></div></div></div></div></div><p class="text-[10px] text-slate-500 mt-3">Budidaya: Udang Vaname, Rumput Laut, Ikan Bandeng • Tangkap: nelayan pesisir dan pelagis</p></div><div class="md:col-span-5 white-card p-5 rounded-2xl flex flex-col justify-center"><h3 class="text-xs font-bold text-slate-700 uppercase mb-3 flex items-center gap-1.5"><i class="ph-bold ph-certificate text-lg" style="color:#0265d2"></i> Status Aset Tanah</h3><div class="flex items-end justify-between mb-2"><span class="text-4xl font-extrabold text-brand-600">142</span><span class="text-xs font-bold bg-emerald-50 text-emerald-700 px-2 py-0.5 rounded border border-emerald-200">71,0% dari 200</span></div><div class="bg-slate-100 h-4 rounded-full overflow-hidden"><div class="bar-grow h-full rounded-full" style="width:71%;background:linear-gradient(90deg,#0265d2,#0265d2bb);--d:0.4s"></div></div><p class="text-[11px] text-slate-600 mt-3 leading-relaxed">Telah mengantongi <b>Sertipikat Hak Milik</b> (Redistribusi Tanah dan PTSL), siap difasilitasi sebagai <b>agunan produktif</b>.</p></div></div>
+        </section>
+
+        <!-- SLIDE 4 -->
+        <section class="slide flex-col justify-center max-w-4xl mx-auto w-full">
+            <div class="mb-4"><span class="text-xs font-bold text-brand-600 uppercase tracking-widest bg-brand-50 px-3 py-1 rounded-md border border-brand-100">Diseminasi • Slide 4</span>
+            <h2 class="text-2xl md:text-3xl font-extrabold text-slate-900 mt-2">Bentuk Intervensi Pendampingan Usaha</h2><p class="text-xs font-medium text-slate-500 mt-1">Kolom 10 & 11 • arahkan kursor ke grafik untuk detail</p></div>
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-5"><div class="md:col-span-7 white-card p-5 rounded-2xl"><h3 class="text-xs font-bold text-slate-700 uppercase mb-3">Komposisi Intervensi</h3><div class="chart-root flex flex-col sm:flex-row items-center gap-5" data-chart><div class="relative w-44 h-44 shrink-0"><svg viewBox="0 0 200 200" class="w-full h-full -rotate-90"><circle cx="100" cy="100" r="74" fill="none" stroke="#f1f5f9" stroke-width="24"/><circle cx="100" cy="100" r="74" pathLength="100" fill="none" stroke="#0265d2" stroke-width="24" class="chart-seg seg-grow" data-k="kur" stroke-dasharray="91.3 8.700000000000003" stroke-dashoffset="0" style="--len:91.3;--rest:8.700000000000003;--d:0.1s"/><circle cx="100" cy="100" r="74" pathLength="100" fill="none" stroke="#f59e0b" stroke-width="24" class="chart-seg seg-grow" data-k="nib" stroke-dasharray="7.3 92.7" stroke-dashoffset="-92.0" style="--len:7.3;--rest:92.7;--d:0.25s"/></svg><div class="absolute inset-0 flex flex-col items-center justify-center text-center pointer-events-none"><span class="c-val text-3xl font-extrabold text-slate-900 leading-none" data-default="200">200</span><span class="c-label text-[10px] font-semibold text-slate-500 mt-1 px-5 leading-tight" data-default="Total Subjek RA">Total Subjek RA</span></div></div><div class="flex-1 w-full"><div class="legend-row flex items-center gap-2.5 p-2 rounded-xl" data-k="kur" data-val="184" data-label="Akses Permodalan (KUR)" data-pct="92,0%"><span class="w-2.5 h-8 rounded-full shrink-0" style="background:#0265d2"></span><div class="flex-1"><div class="flex justify-between text-xs font-semibold text-slate-700"><span>Akses Permodalan (KUR)</span><span><b class="text-slate-900">184</b> <span class="text-slate-500">(92,0%)</span></span></div><div class="bg-slate-100 h-1.5 rounded-full overflow-hidden mt-1"><div class="bar-grow h-full rounded-full" style="width:92.0%;background:#0265d2;--d:0.3s"></div></div></div></div><div class="legend-row flex items-center gap-2.5 p-2 rounded-xl" data-k="nib" data-val="16" data-label="Kapasitas & Keterampilan" data-pct="8,0%"><span class="w-2.5 h-8 rounded-full shrink-0" style="background:#f59e0b"></span><div class="flex-1"><div class="flex justify-between text-xs font-semibold text-slate-700"><span>Kapasitas & Keterampilan</span><span><b class="text-slate-900">16</b> <span class="text-slate-500">(8,0%)</span></span></div><div class="bg-slate-100 h-1.5 rounded-full overflow-hidden mt-1"><div class="bar-grow h-full rounded-full" style="width:8.0%;background:#f59e0b;--d:0.42s"></div></div></div></div></div></div></div><div class="md:col-span-5 space-y-3"><div class="white-card p-4 rounded-xl border-l-4 " style="border-left-color:#0265d2"><h4 class="font-bold text-slate-900 text-sm flex items-center gap-2"><i class="ph-bold ph-bank text-lg" style="color:#0265d2"></i> Fasilitasi Akses Permodalan</h4><p class="text-[11px] text-slate-600 mt-1">Sosialisasi dan pengajuan KUR Mikro bersubsidi beragunan Sertipikat Hak Milik — <b>184 Subjek (92,0%)</b></p></div><div class="white-card p-4 rounded-xl border-l-4 " style="border-left-color:#f59e0b"><h4 class="font-bold text-slate-900 text-sm flex items-center gap-2"><i class="ph-bold ph-identification-card text-lg" style="color:#f59e0b"></i> Kapasitas & Keterampilan Kelompok</h4><p class="text-[11px] text-slate-600 mt-1">NIB massal via OSS-RBA dan pendaftaran Kartu KUSUKA — <b>16 Subjek (8,0%)</b></p></div><div class="white-card p-3 rounded-xl text-[11px] text-slate-600 flex items-center gap-2"><i class="ph-bold ph-handshake text-lg" style="color:#14b8a6"></i><span><b>Instansi Pendamping:</b> Dinas Perikanan Kab. Mamuju Tengah & Bank Rakyat Indonesia</span></div></div></div>
+        </section>
+
+        <!-- SLIDE 5 -->
+        <section class="slide flex-col justify-center max-w-4xl mx-auto w-full">
+            <div class="mb-4"><span class="text-xs font-bold text-brand-600 uppercase tracking-widest bg-brand-50 px-3 py-1 rounded-md border border-brand-100">Diseminasi • Slide 5</span>
+            <h2 class="text-2xl md:text-3xl font-extrabold text-slate-900 mt-2">Pemetaan Komoditas Usaha & Rincian Pendampingan</h2><p class="text-xs font-medium text-slate-500 mt-1">Budidaya 109 Subjek • Tangkap 91 Subjek</p></div>
+            <div class="white-card p-5 rounded-2xl"><div class="flex flex-wrap gap-4 mb-4 text-[11px] font-semibold text-slate-600"><span class="flex items-center gap-1.5"><i class="w-3 h-3 rounded-full bg-brand-600"></i>Akses Permodalan KUR</span><span class="flex items-center gap-1.5"><i class="w-3 h-3 rounded-full bg-amber-500"></i>NIB & KUSUKA</span></div><div class="space-y-3.5"><div class="pop-in" style="--d:0.1s"><div class="flex justify-between text-xs font-semibold text-slate-700 mb-1"><span>Udang Vaname</span><span class="text-slate-900">51 <span class="font-normal text-slate-500">Subjek</span></span></div><div class="bg-slate-100 h-6 rounded-lg overflow-hidden" ><div class="flex h-full rounded-lg overflow-hidden bar-grow" style="width:56.0%;--d:0.2s"><div class="flex items-center justify-center text-[10px] font-bold text-white" style="width:100.0%;background:#0265d2">51</div></div></div></div><div class="pop-in" style="--d:0.22s"><div class="flex justify-between text-xs font-semibold text-slate-700 mb-1"><span>Rumput Laut</span><span class="text-slate-900">50 <span class="font-normal text-slate-500">Subjek</span></span></div><div class="bg-slate-100 h-6 rounded-lg overflow-hidden" ><div class="flex h-full rounded-lg overflow-hidden bar-grow" style="width:54.9%;--d:0.32s"><div class="flex items-center justify-center text-[10px] font-bold text-white" style="width:88.0%;background:#14b8a6">44</div><div class="flex items-center justify-center text-[10px] font-bold text-white bg-amber-500" style="width:12.0%">6</div></div></div></div><div class="pop-in" style="--d:0.33999999999999997s"><div class="flex justify-between text-xs font-semibold text-slate-700 mb-1"><span>Ikan Bandeng & Kombinasi</span><span class="text-slate-900">8 <span class="font-normal text-slate-500">Subjek</span></span></div><div class="bg-slate-100 h-6 rounded-lg overflow-hidden" ><div class="flex h-full rounded-lg overflow-hidden bar-grow" style="width:8.8%;--d:0.44s"><div class="flex items-center justify-center text-[10px] font-bold text-white" style="width:100.0%;background:#6366f1">8</div></div></div></div><div class="pop-in" style="--d:0.45999999999999996s"><div class="flex justify-between text-xs font-semibold text-slate-700 mb-1"><span>Tangkapan Laut Pesisir</span><span class="text-slate-900">91 <span class="font-normal text-slate-500">Subjek</span></span></div><div class="bg-slate-100 h-6 rounded-lg overflow-hidden" ><div class="flex h-full rounded-lg overflow-hidden bar-grow" style="width:100.0%;--d:0.56s"><div class="flex items-center justify-center text-[10px] font-bold text-white" style="width:89.0%;background:#06b6d4">81</div><div class="flex items-center justify-center text-[10px] font-bold text-white bg-amber-500" style="width:11.0%">10</div></div></div></div></div></div>
+        </section>
+
+        <!-- SLIDE 6 -->
+        <section class="slide flex-col justify-center max-w-4xl mx-auto w-full">
+            <div class="mb-4"><span class="text-xs font-bold text-brand-600 uppercase tracking-widest bg-brand-50 px-3 py-1 rounded-md border border-brand-100">Diseminasi • Slide 6</span>
+            <h2 class="text-2xl md:text-3xl font-extrabold text-slate-900 mt-2">Analisis Finansial & Growth Pendapatan Subjek RA</h2><p class="text-xs font-medium text-slate-500 mt-1">Rata-rata pendapatan per bulan per Subjek RA</p></div>
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-5"><div class="md:col-span-7 white-card p-5 rounded-2xl"><h3 class="text-xs font-bold text-slate-700 uppercase mb-4">Pendapatan Sebelum vs Sesudah Pendampingan</h3><div class="relative h-52 px-2"><div class="relative flex items-end gap-6 h-full pb-9"><div class="flex-1 flex flex-col items-center justify-end h-full"><div class="pop-in mb-1.5 text-center" style="--d:0.65s"><b class="text-sm text-slate-900">Rp2.536.000</b></div><div class="col-grow w-full max-w-[90px] rounded-t-xl relative overflow-hidden" style="height:85.6%;background:linear-gradient(180deg,#94a3b8,#64748b);--d:0.15s"><div class="shimmer absolute inset-0"></div></div><div class="mt-2 text-[11px] font-semibold text-slate-700 text-center">Sebelum</div></div><div class="flex-1 flex flex-col items-center justify-end h-full"><div class="pop-in mb-1.5 text-center" style="--d:0.8s"><b class="text-sm text-slate-900">Rp2.963.000</b></div><div class="col-grow w-full max-w-[90px] rounded-t-xl relative overflow-hidden" style="height:100%;background:linear-gradient(180deg,#38bdf8,#0265d2);--d:0.3s"><div class="shimmer absolute inset-0"></div></div><div class="mt-2 text-[11px] font-semibold text-slate-700 text-center">Sesudah</div></div></div></div></div><div class="md:col-span-5 space-y-3"><div class="rounded-2xl p-5 text-white bg-gradient-to-br from-brand-600 to-cyan-500 shadow-lg shadow-brand-500/25"><span class="text-[10px] uppercase font-bold opacity-80 block">Rata-rata Selisih Peningkatan</span><strong class="text-3xl font-extrabold">+Rp427.000</strong><span class="text-xs opacity-90 block mt-1">per bulan per Subjek RA</span></div><div class="white-card p-4 rounded-xl border-l-4 " style="border-left-color:#14b8a6"><span class="text-[10px] text-slate-500 uppercase font-bold block">Rata-rata Tanggungan Keluarga</span><div class="flex items-center gap-2 mt-1"><i class="ph-bold ph-users-three text-lg" style="color:#14b8a6"></i><strong class="text-xl text-slate-900">3,88</strong><span class="text-xs text-slate-500">orang / rumah tangga</span></div></div></div></div>
+        </section>
+
+        <!-- SLIDE 7 -->
+        <section class="slide flex-col justify-center max-w-4xl mx-auto w-full">
+            <div class="mb-4"><span class="text-xs font-bold text-brand-600 uppercase tracking-widest bg-brand-50 px-3 py-1 rounded-md border border-brand-100">Diseminasi • Slide 7</span>
+            <h2 class="text-2xl md:text-3xl font-extrabold text-slate-900 mt-2">Formulasi & Capaian Indikator Kinerja (IKSS 2026)</h2><p class="text-xs font-medium text-slate-500 mt-1">Formula Resmi IKSS ATR/BPN</p></div>
+            <div class="white-card p-5 rounded-2xl mb-4"><div class="flex flex-wrap items-center justify-center gap-3 text-sm md:text-base font-bold text-slate-800"><span class="text-brand-600">%ΔPendapatan</span><span>=</span><div class="text-center"><div class="px-3 pb-1.5 border-b-2 border-slate-800 text-xs md:text-sm">(Pendapatan Setelah − Pendapatan Sebelum) : Jumlah Tanggungan</div><div class="pt-1.5 text-xs md:text-sm">Pendapatan Sebelum</div></div><span>× 100%</span></div></div><div class="grid grid-cols-1 md:grid-cols-2 gap-4"><div class="white-card p-5 rounded-2xl"><h3 class="text-xs font-bold text-slate-700 uppercase mb-4">Target vs Capaian</h3><div class="space-y-4"><div><div class="flex justify-between text-xs font-semibold mb-1"><span class="text-slate-600">Target IKSS Nasional 2026</span><b>5,1%</b></div><div class="bg-slate-100 h-4 rounded-full overflow-hidden"><div class="bar-grow h-full rounded-full" style="width:63.74999999999999%;background:linear-gradient(90deg,#94a3b8,#94a3b8bb);--d:0.3s"></div></div></div><div><div class="flex justify-between text-xs font-semibold mb-1"><span class="text-brand-700">Capaian Desa Kambunong</span><b class="text-brand-600">6,40%</b></div><div class="bg-slate-100 h-4 rounded-full overflow-hidden"><div class="bar-grow h-full rounded-full" style="width:80.0%;background:linear-gradient(90deg,#0265d2,#0265d2bb);--d:0.5s"></div></div></div></div></div><div class="rounded-2xl p-5 text-white bg-gradient-to-br from-brand-600 to-cyan-500 shadow-lg shadow-brand-500/25 flex flex-col justify-center"><span class="text-[10px] uppercase font-bold opacity-80">Rata-rata nilai IKSS</span><strong class="text-5xl font-extrabold">6,40%</strong><span class="text-xs opacity-90 mt-1">melampaui target nasional 5,1%</span></div></div>
+        </section>
+
+        <!-- SLIDE 8 -->
+        <section class="slide flex-col justify-center max-w-4xl mx-auto w-full">
+            <div class="mb-4"><span class="text-xs font-bold text-brand-600 uppercase tracking-widest bg-brand-50 px-3 py-1 rounded-md border border-brand-100">Diseminasi • Slide 8</span>
+            <h2 class="text-2xl md:text-3xl font-extrabold text-slate-900 mt-2">Evaluasi Kinerja Kesejahteraan Subjek RA</h2><p class="text-xs font-medium text-slate-500 mt-1">Konversi interval nilai IKSS</p></div>
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-5"><div class="md:col-span-8 white-card p-5 rounded-2xl"><h3 class="text-xs font-bold text-slate-700 uppercase mb-4">Skala Predikat IKSS</h3><div class="flex gap-2"><div class="flex-1 rounded-xl p-3 text-center border opacity-70 bg-white" style="border-color:#f59e0b"><b class="text-xs block" style="color:#f59e0b">Cukup</b><span class="text-[11px] text-slate-600">&lt; 5,0%</span></div><div class="flex-1 rounded-xl p-3 text-center border opacity-70 bg-white" style="border-color:#0265d2"><b class="text-xs block" style="color:#0265d2">Baik</b><span class="text-[11px] text-slate-600">5,0% – 5,5%</span></div><div class="flex-1 rounded-xl p-3 text-center border ring-2 ring-emerald-400 shadow-lg bg-white" style="border-color:#10b981"><b class="text-xs block" style="color:#10b981">Sangat Baik</b><span class="text-[11px] text-slate-600">&gt; 5,5%</span></div></div><div class="flex justify-end pr-[10%] mt-2 pop-in" style="--d:.7s"><div class="flex flex-col items-center"><i class="ph-fill ph-caret-up text-emerald-500 text-xl -mb-1"></i><span class="bg-emerald-500 text-white text-xs font-extrabold px-3 py-1 rounded-full shadow">Desa Kambunong 6,40%</span></div></div><p class="text-xs text-slate-600 mt-4 text-center">Predikat <b class="text-emerald-600">"Sangat Baik"</b> — nilai 6,40% melampaui target nasional 5,1%</p></div><div class="md:col-span-4 white-card p-5 rounded-2xl text-center"><h3 class="text-xs font-bold text-slate-700 uppercase mb-2">Tingkat Keberhasilan</h3><div class="relative w-32 h-32 mx-auto"><svg viewBox="0 0 200 200" class="w-full h-full -rotate-90"><circle cx="100" cy="100" r="74" fill="none" stroke="#f1f5f9" stroke-width="24"/><circle cx="100" cy="100" r="74" pathLength="100" fill="none" stroke="#10b981" stroke-width="24" class="chart-seg seg-grow" data-k="ok" stroke-dasharray="99.9 0.09999999999999432" stroke-dashoffset="0" style="--len:99.9;--rest:0.09999999999999432;--d:0.2s"/></svg><div class="absolute inset-0 flex items-center justify-center"><b class="text-2xl text-slate-900">100%</b></div></div><p class="text-[11px] text-slate-600 mt-2">Subjek RA mengalami peningkatan pendapatan positif</p><span class="inline-block mt-2 text-[11px] font-bold bg-brand-50 text-brand-700 px-2 py-1 rounded border border-brand-200">+Rp200.000 – Rp600.000 / bulan</span></div></div>
+        </section>
+
+        <!-- SLIDE 9 -->
+        <section class="slide flex-col justify-center max-w-4xl mx-auto w-full">
+            <div class="mb-4"><span class="text-xs font-bold text-brand-600 uppercase tracking-widest bg-brand-50 px-3 py-1 rounded-md border border-brand-100">Diseminasi • Slide 9</span>
+            <h2 class="text-2xl md:text-3xl font-extrabold text-slate-900 mt-2">Pemetaan Kebutuhan Akses Lanjutan</h2><p class="text-xs font-medium text-slate-500 mt-1">Kolom 18 • kebutuhan per klaster usaha</p></div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5"><div class="white-card p-5 rounded-2xl border-t-4" style="border-top-color:#0265d2"><div class="flex justify-between items-center mb-3"><h3 class="font-bold text-slate-900 text-sm flex items-center gap-2"><i class="ph-bold ph-waves text-lg" style="color:#0265d2"></i> Klaster Perikanan Budidaya</h3><span class="text-xs font-bold px-2 py-0.5 rounded border" style="color:#0265d2;border-color:#0265d255;background:#0265d212">109 Subjek</span></div><ul class="space-y-2.5"><li class="flex gap-2 text-xs text-slate-700 font-medium"><i class="ph-fill ph-check-circle mt-0.5 shrink-0" style="color:#0265d2"></i><span>Fasilitasi Akses Permodalan KUR</span></li><li class="flex gap-2 text-xs text-slate-700 font-medium"><i class="ph-fill ph-check-circle mt-0.5 shrink-0" style="color:#0265d2"></i><span>Fasilitasi Akses Pemasaran (Offtaker Ritel/Industri)</span></li><li class="flex gap-2 text-xs text-slate-700 font-medium"><i class="ph-fill ph-check-circle mt-0.5 shrink-0" style="color:#0265d2"></i><span>Penggunaan Teknologi Tepat Guna & Bantuan Pakan Subsidi</span></li></ul></div><div class="white-card p-5 rounded-2xl border-t-4" style="border-top-color:#06b6d4"><div class="flex justify-between items-center mb-3"><h3 class="font-bold text-slate-900 text-sm flex items-center gap-2"><i class="ph-bold ph-anchor text-lg" style="color:#06b6d4"></i> Klaster Perikanan Tangkap</h3><span class="text-xs font-bold px-2 py-0.5 rounded border" style="color:#06b6d4;border-color:#06b6d455;background:#06b6d412">91 Subjek</span></div><ul class="space-y-2.5"><li class="flex gap-2 text-xs text-slate-700 font-medium"><i class="ph-fill ph-check-circle mt-0.5 shrink-0" style="color:#06b6d4"></i><span>Fasilitasi Akses Permodalan (KUR Mikro Tanpa Agunan)</span></li><li class="flex gap-2 text-xs text-slate-700 font-medium"><i class="ph-fill ph-check-circle mt-0.5 shrink-0" style="color:#06b6d4"></i><span>Bantuan Alat Tangkap Ramah Lingkungan & Registrasi Perahu Motor KUSUKA</span></li><li class="flex gap-2 text-xs text-slate-700 font-medium"><i class="ph-fill ph-check-circle mt-0.5 shrink-0" style="color:#06b6d4"></i><span>Penyediaan Infrastruktur Pendukung Nelayan</span></li></ul></div></div>
+        </section>
+
+        <!-- SLIDE 10 -->
+        <section class="slide flex-col justify-center max-w-4xl mx-auto w-full">
+            <div class="mb-4"><span class="text-xs font-bold text-brand-600 uppercase tracking-widest bg-brand-50 px-3 py-1 rounded-md border border-brand-100">Diseminasi • Slide 10</span>
+            <h2 class="text-2xl md:text-3xl font-extrabold text-slate-900 mt-2">Status Progres Laporan & Rencana Akses TA 2027</h2><p class="text-xs font-medium text-slate-500 mt-1">Kolom 19 • progres subjek dan Rencana Tindak Lanjut (RTL)</p></div>
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-5"><div class="md:col-span-5 space-y-3"><div class="white-card p-4 rounded-xl border-l-4 " style="border-left-color:#0265d2"><div class="flex justify-between items-center"><h4 class="font-bold text-slate-900 text-sm">Subjek Budidaya</h4><b class="text-brand-600">109</b></div><p class="text-[11px] text-slate-600 mt-1">Pengajuan KUR Terfasilitasi & Kemitraan Offtaker TA 2027</p></div><div class="white-card p-4 rounded-xl border-l-4 " style="border-left-color:#06b6d4"><div class="flex justify-between items-center"><h4 class="font-bold text-slate-900 text-sm">Subjek Tangkap</h4><b class="text-cyan-600">91</b></div><p class="text-[11px] text-slate-600 mt-1">Pengajuan KUR Terfasilitasi, Lanjut Kemitraan Pembeli Siaga (Offtaker) Hasil Tangkapan Laut</p></div></div><div class="md:col-span-7"><h3 class="text-xs font-bold text-slate-700 uppercase mb-3 flex items-center gap-1.5"><i class="ph-bold ph-path text-lg" style="color:#0265d2"></i> Rencana Tindak Lanjut (RTL)</h3><div class="space-y-3"><div class="flex gap-3 pop-in" style="--d:0.3s"><div class="w-8 h-8 rounded-full bg-brand-600 text-white flex items-center justify-center text-xs font-extrabold shrink-0 shadow-md shadow-brand-500/30">1</div><div class="flex-1 white-card rounded-xl p-3 flex items-center gap-2.5"><i class="ph-bold ph-eye text-lg" style="color:#0265d2"></i><span class="text-xs font-medium text-slate-700">Pengawasan berkala pemberkasan dan pencairan KUR Mikro BRI tanpa agunan tambahan</span></div></div><div class="flex gap-3 pop-in" style="--d:0.44999999999999996s"><div class="w-8 h-8 rounded-full bg-brand-600 text-white flex items-center justify-center text-xs font-extrabold shrink-0 shadow-md shadow-brand-500/30">2</div><div class="flex-1 white-card rounded-xl p-3 flex items-center gap-2.5"><i class="ph-bold ph-megaphone text-lg" style="color:#0265d2"></i><span class="text-xs font-medium text-slate-700">Pendampingan pemasaran bersama Dinas Perikanan Kab. Mamuju Tengah</span></div></div><div class="flex gap-3 pop-in" style="--d:0.6s"><div class="w-8 h-8 rounded-full bg-brand-600 text-white flex items-center justify-center text-xs font-extrabold shrink-0 shadow-md shadow-brand-500/30">3</div><div class="flex-1 white-card rounded-xl p-3 flex items-center gap-2.5"><i class="ph-bold ph-file-text text-lg" style="color:#0265d2"></i><span class="text-xs font-medium text-slate-700">Pemenuhan eviden pelaporan ke sistem Sismonev dan SKMPP</span></div></div></div></div></div>
+        </section>
+
+        <!-- SLIDE 11 -->
+        <section class="slide flex-col items-center justify-center text-center max-w-3xl mx-auto w-full">
+            <div class="p-5 bg-brand-600 text-white rounded-3xl shadow-xl shadow-brand-500/30 mb-6"><i class="ph-bold ph-handshake text-5xl"></i></div>
+            <h2 class="text-4xl md:text-6xl font-extrabold leading-tight"><span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-600 to-cyan-600">Terima Kasih</span></h2>
+            <p class="text-slate-600 text-base md:text-lg font-medium mt-4">Diseminasi Akses Reforma Agraria - Desa Kambunong</p>
+            <p class="text-xs md:text-sm text-slate-500 mt-1">Kec. Karossa, Kab. Mamuju Tengah, Sulawesi Barat</p>
+            <div class="mt-8 inline-flex items-center gap-2 px-4 py-2 rounded-full bg-brand-50 border border-brand-200 text-brand-700 text-xs md:text-sm font-semibold shadow-sm"><i class="ph-fill ph-buildings"></i> Kantor Pertanahan Kabupaten Mamuju Tengah © 2026</div>
+        </section>
+    </main>
+
+    <!-- NAVIGATION CONTROLS BOTTOM BAR -->
+    <footer class="w-full z-40 px-6 py-4 bg-white/80 backdrop-blur-md border-t border-slate-200 flex justify-between items-center shadow-sm">
+        <button onclick="prevSlide()" class="flex items-center gap-2 px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl font-semibold text-xs md:text-sm transition border border-slate-200">
+            <i class="ph-bold ph-caret-left"></i> Sebelumnya
+        </button>
+        <span class="text-xs text-slate-400 font-medium hidden md:inline">Gunakan tombol Keyboard ← → untuk navigasi</span>
+        <button onclick="nextSlide()" class="flex items-center gap-2 px-5 py-2 bg-brand-600 hover:bg-brand-700 text-white rounded-xl font-semibold text-xs md:text-sm transition shadow-md shadow-brand-500/20">
+            Selanjutnya <i class="ph-bold ph-caret-right"></i>
+        </button>
+    </footer>
+
+    <!-- GRID MENU OVERLAY -->
+    <div id="gridMenu" class="fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-md hidden flex-col p-6 overflow-y-auto">
+        <div class="max-w-4xl mx-auto w-full bg-white p-6 rounded-2xl shadow-xl">
+            <div class="flex justify-between items-center mb-6 border-b pb-4">
+                <h2 class="text-lg font-bold text-slate-900">Daftar Slide Presentasi</h2>
+                <button onclick="toggleGridMenu()" class="p-2 bg-slate-100 text-slate-600 rounded-lg"><i class="ph-bold ph-x text-xl"></i></button>
+            </div>
+            <div id="gridList" class="grid grid-cols-2 md:grid-cols-4 gap-3"></div>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+
+        const slideTitles = ["1. Judul & Identitas","2. Latar Belakang","3. Profil Subjek","4. Bentuk Intervensi","5. Komoditas & Pendampingan","6. Growth Pendapatan","7. Formulasi IKSS","8. Evaluasi Kinerja","9. Kebutuhan Akses Lanjutan","10. Progres & RTL","11. Terima Kasih"];
+
+        function updateSlide() {
+            document.querySelector('main').scrollTop = 0;
+            slides.forEach((slide, idx) => {
+                slide.classList.remove('active');
+                if (idx === currentSlide) {
+                    slide.classList.add('active');
+                }
+            });
+
+            document.getElementById('slideCounter').innerText = `Slide ${currentSlide + 1} dari ${totalSlides}`;
+            const progressPercent = ((currentSlide + 1) / totalSlides) * 100;
+            document.getElementById('progressBar').style.width = `${progressPercent}%`;
+        }
+
+        function nextSlide() {
+            if (currentSlide < totalSlides - 1) {
+                currentSlide++;
+            } else {
+                currentSlide = 0;
+            }
+            updateSlide();
+        }
+
+        function prevSlide() {
+            if (currentSlide > 0) {
+                currentSlide--;
+                updateSlide();
+            }
+        }
+
+        function goToSlide(index) {
+            currentSlide = index;
+            updateSlide();
+            toggleGridMenu();
+        }
+
+        function toggleGridMenu() {
+            const menu = document.getElementById('gridMenu');
+            menu.classList.toggle('hidden');
+            menu.classList.toggle('flex');
+
+            if (!menu.classList.contains('hidden')) {
+                const gridList = document.getElementById('gridList');
+                gridList.innerHTML = '';
+                slideTitles.forEach((title, idx) => {
+                    const btn = document.createElement('button');
+                    btn.className = `p-3 rounded-xl border text-left text-xs font-bold transition ${idx === currentSlide ? 'bg-brand-600 text-white border-brand-600 shadow-md' : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-brand-50 hover:border-brand-200'}`;
+                    btn.innerText = title;
+                    btn.onclick = () => goToSlide(idx);
+                    gridList.appendChild(btn);
+                });
+            }
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === ' ') nextSlide();
+            if (e.key === 'ArrowLeft') prevSlide();
+            if (e.key === 'm' || e.key === 'M') toggleGridMenu();
+        });
+
+        // Responsif: geser (swipe) di layar sentuh, reset scroll, layar penuh (F)
+        let tX = 0, tY = 0;
+        document.addEventListener('touchstart', e => { tX = e.changedTouches[0].clientX; tY = e.changedTouches[0].clientY; }, { passive: true });
+        document.addEventListener('touchend', e => {
+            if (!document.getElementById('gridMenu').classList.contains('hidden')) return;
+            const dx = e.changedTouches[0].clientX - tX, dy = e.changedTouches[0].clientY - tY;
+            if (Math.abs(dx) > 60 && Math.abs(dy) < Math.abs(dx) * 0.6) { dx < 0 ? nextSlide() : prevSlide(); }
+        }, { passive: true });
+        document.addEventListener('keydown', e => {
+            if (e.key === 'f' || e.key === 'F') {
+                if (!document.fullscreenElement) document.documentElement.requestFullscreen && document.documentElement.requestFullscreen();
+                else document.exitFullscreen();
+            }
+        });
+
+        // Interaktivitas chart (hover donut/gauge <-> legend)
+        document.querySelectorAll('[data-chart]').forEach(root => {
+            root.classList.add('chart-root');
+            const val = root.querySelector('.c-val'), lab = root.querySelector('.c-label');
+            const rows = root.querySelectorAll('.legend-row'), segs = root.querySelectorAll('.chart-seg');
+            const on = k => {
+                root.classList.add('hovering');
+                [...rows, ...segs].forEach(e => e.classList.toggle('on', e.dataset.k === k));
+                const r = [...rows].find(e => e.dataset.k === k);
+                if (r) { val.textContent = r.dataset.val; lab.innerHTML = r.dataset.label + '<br>' + r.dataset.pct; }
+            };
+            const off = () => {
+                root.classList.remove('hovering');
+                [...rows, ...segs].forEach(e => e.classList.remove('on'));
+                val.textContent = val.dataset.default; lab.textContent = lab.dataset.default;
+            };
+            [...rows, ...segs].forEach(e => { e.addEventListener('mouseenter', () => on(e.dataset.k)); e.addEventListener('mouseleave', off); e.addEventListener('click', ev => { ev.stopPropagation(); on(e.dataset.k); }); });
+            document.addEventListener('click', off);
+        });
+    </script>
+</body>
+</html>
